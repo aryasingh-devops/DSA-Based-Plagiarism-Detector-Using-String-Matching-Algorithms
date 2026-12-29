@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>TextMatch | Plagiarism Detector</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="TextMatch home">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>textmatch<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> Local analysis workspace</div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> STRING MATCHING LAB</div>
+          <h1>Make originality<br><span>easy to see.</span></h1>
+          <p>Compare a submission with a reference collection using explainable text-matching algorithms.</p>
+        </section>
+
+        <section class="workspace" aria-label="Plagiarism analysis">
+          <div class="input-panel">
+            <div class="section-heading">
+              <div>
+                <span class="step-label">01 / SUBMISSION</span>
+                <h2>Check a document</h2>
+              </div>
+              <span class="lock-label"><span aria-hidden="true">●</span> Stays on this device</span>
+            </div>
+            <label class="sr-only" for="submission">Submission text</label>
+            <textarea id="submission" spellcheck="true" placeholder="Paste text to compare against the sample collection..."></textarea>
+            <div class="input-footer">
+              <span id="word-count">0 words</span>
+              <button id="analyze-button" class="primary-button" type="button">
+                <span>Analyze submission</span><span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+            <div class="sample-row">
+              <span>Try a sample</span>
+              <button class="sample-button" data-sample="copied" type="button">Copied passage</button>
+              <button class="sample-button" data-sample="original" type="button">Original text</button>
+            </div>
+          </div>
+
+          <aside class="method-panel">
+            <span class="step-label">HOW IT WORKS</span>
+            <h2>Layered, explainable checks.</h2>
+            <div class="method-list">
+              <div class="method-item"><span class="method-number">01</span><div><strong>Exact match</strong><small>KMP + Rabin–Karp</small></div><span class="method-check">✓</span></div>
+              <div class="method-item"><span class="method-number">02</span><div><strong>Near duplicate</strong><small>Shingles + winnowing</small></div><span class="method-check">✓</span></div>
+              <div class="method-item"><span class="method-number">03</span><div><strong>Candidate search</strong><small>MinHash + LSH</small></div><span class="method-check">✓</span></div>
+              <div class="method-item"><span class="method-number">04</span><div><strong>Text similarity</strong><small>TF-IDF + Jaccard</small></div><span class="method-check">✓</span></div>
+            </div>
+            <div class="collection-note"><span class="collection-icon" aria-hidden="true">▤</span><div><strong id="collection-count">3 reference documents</strong><small>Sample corpus · stored in memory</small></div></div>
+          </aside>
+        </section>
+
+        <section id="results-section" class="results-section" aria-live="polite" hidden>
+          <div class="results-heading">
+            <div><span class="step-label">02 / RESULTS</span><h2>Similarity report</h2></div>
+            <span class="results-note">Similarity is a review aid, not a plagiarism verdict.</span>
+          </div>
+          <div class="overall-card">
+            <div class="score-ring" id="score-ring"><span id="overall-score">0</span><small>/ 100</small></div>
+            <div class="overall-copy"><span class="step-label">HIGHEST MATCH</span><h3 id="overall-label">No matches yet</h3><p id="overall-description">Run an analysis to see possible overlap.</p></div>
+            <div class="lsh-badge"><span aria-hidden="true">⌕</span><span><strong id="lsh-count">0</strong><small>LSH candidates</small></span></div>
+          </div>
+          <div id="candidate-list" class="candidate-list"></div>
+          <p class="disclaimer">Scores combine exact coverage, fingerprint overlap, TF-IDF cosine similarity, and shingle Jaccard similarity. Results do not determine intent, attribution, or academic misconduct.</p>
+        </section>
+      </main>
+
+      <footer><span>TEXTMATCH <span class="brand-dot">/</span> STRING MATCHING PLAYGROUND</span><span>Built for transparent comparison</span></footer>
+    </div>
+  </body>
+</html>
